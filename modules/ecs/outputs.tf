@@ -9,3 +9,4 @@ output "service_name" {
 output "ecs_td" {
   value = aws_ecs_task_definition.td.family
 }
+
