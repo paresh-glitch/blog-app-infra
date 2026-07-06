@@ -27,7 +27,7 @@ jobs:
       TF_VAR_private_subnet_cidrs: '["10.0.3.0/24","10.0.4.0/24"]'
       TF_VAR_azs: '["ap-south-1a","ap-south-1b"]'
       TF_VAR_repo_names: '["app","nginx"]'
-      TF_VAR_alert_email: ${{ secrets.TF_VAR_alert_email }}
+      TF_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
     steps:
       - name: checkout code
         uses: actions/checkout@v4

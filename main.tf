@@ -40,6 +40,7 @@ module "ecs" {
   app_image          = module.ecr.repo_urls["${var.env}-app"]
   nginx_image        = module.ecr.repo_urls["${var.env}-nginx"]
   secret_arn = module.secrets_manager.secret_arn
+  alert_email = var.alert_email
 }
 
 module "secrets_manager" {

@@ -34,3 +34,7 @@ variable "alb_sg_id" {
 variable "secret_arn" {
   type = string
 }
+
+variable "alert_email" {
+  type = string
+}
