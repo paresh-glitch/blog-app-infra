@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      TF_VAR_aws_region: ${{ vars.AWS_REGION }}
+      TF_VAR_aws_region: ${{ vars.AWS_REGION }} 
       TF_VAR_vpc_cidr: ${{ vars.VPC_CIDR }}
       TF_VAR_public_subnet_cidrs: '["10.0.1.0/24","10.0.2.0/24"]'
       TF_VAR_private_subnet_cidrs: '["10.0.3.0/24","10.0.4.0/24"]'
