@@ -66,14 +66,42 @@ jobs:
 
       - name: post plan to pr
         if: github.event_name == 'pull_request'
-        uses: robburger/terraform-pr-commenter@v1
+        uses: actions/github-script@v7
         with:
-          commenter_type: plan
-          commenter_input: ${{ steps.plan.outputs.stdout }}
-          commenter_exitcode: ${{ steps.plan.outputs.exitcode }}
+          script: |
+            const output = `## Terraform Plan
+            <details><summary>Click to expand</summary>
 
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            \`\`\`diff
+            ${{ steps.plan.outputs.stdout }}
+            \`\`\`
+            </details>`;
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+
+            const existing = comments.find(c =>
+              c.user.type === 'Bot' && c.body.includes('Terraform Plan')
+            );
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body: output,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: output,
+              });
+            }
 
       - name: fail if plan failed
         if: steps.plan.outcome == 'failure'

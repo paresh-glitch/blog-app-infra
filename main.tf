@@ -29,7 +29,7 @@ module "alb" {
 }
 
 module "ecs" {
-  source             = "./modules/ecs"  
+  source             = "./modules/ecs" 
   env                = var.env
   aws_region         = "ap-south-1"
   vpc_id             = module.vpc.vpc_id
